@@ -1,0 +1,40 @@
+{{- /* utterances comments — GitHub issue-based comments */ -}}
+{{- /* Requires: public repo + https://github.com/apps/utterances installed on it + Issues enabled */ -}}
+<div id="comments" style="max-width: 100%; margin-top: 2rem;"></div>
+<script>
+  (function () {
+    function utterancesTheme() {
+      return document.documentElement.getAttribute("data-theme") === "dark"
+        ? "github-dark"
+        : "github-light";
+    }
+
+    var s = document.createElement("script");
+    s.src = "https://utteranc.es/client.js";
+    s.setAttribute("repo", "zlnvch/blog-comments");
+    s.setAttribute("issue-term", "pathname");
+    s.setAttribute("label", "comment");
+    s.setAttribute("crossorigin", "anonymous");
+    s.async = true;
+
+    // Match utterances theme to PaperMod's current light/dark mode on load
+    s.setAttribute("theme", utterancesTheme());
+
+    document.getElementById("comments").appendChild(s);
+
+    // Live-sync: repaint the utterances iframe when PaperMod's theme is toggled
+    var observer = new MutationObserver(function () {
+      var frame = document.querySelector(".utterances-frame");
+      if (!frame) return;
+      frame.contentWindow.postMessage(
+        { type: "set-theme", theme: utterancesTheme() },
+        "https://utteranc.es"
+      );
+    });
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme"],
+    });
+  })();
+</script>
+

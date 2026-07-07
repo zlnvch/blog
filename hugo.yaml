@@ -1,0 +1,54 @@
+baseURL: https://zlnv.ch/
+languageCode: en-us
+title: zlnvch's blog
+theme: ["PaperMod"]
+
+# Number of posts per page for pagination
+pagination:
+  pagerSize: 5
+
+enableRobotsTXT: true
+buildDrafts: false
+buildFuture: false
+buildExpired: false
+
+minify:
+  disableXML: true
+  minifyOutput: true
+
+params:
+  env: production
+  title: zlnvch's blog
+  description: "A tech blog"
+  DateFormat: "January 2, 2006"
+  ShowReadingTime: true
+  ShowShareButtons: false
+  ShowPostNavLinks: true
+  ShowBreadCrumbs: true
+  ShowCodeCopyButtons: true
+  ShowToc: false
+  comments: true
+
+  # Home page intro shown above the list of posts
+  homeInfoParams:
+    Title: "Hi there 👋"
+    Content: "I'm a software engineer that writes about programming and other tech topics that interest me, and hopefully you too!"
+
+  socialIcons:
+    - name: youtube
+      url: "https://www.youtube.com/@zlnvch"
+    - name: linkedin
+      url: "https://www.linkedin.com/in/nebojsazelenovic/"
+    - name: github
+      url: "https://github.com/zlnvch"
+
+menu:
+  main:
+    - identifier: archives
+      name: Archives
+      url: /archives/
+      weight: 10
+    - identifier: tags
+      name: Tags
+      url: /tags/
+      weight: 20

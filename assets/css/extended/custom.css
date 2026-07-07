@@ -1,0 +1,9 @@
+/* Footer social icon hover effect */
+.social-icons a svg {
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.social-icons a:hover svg {
+    transform: translateY(-3px) scale(1.15);
+    color: var(--primary);
+}
